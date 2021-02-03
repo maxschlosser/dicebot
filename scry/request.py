@@ -40,6 +40,10 @@ class Jace:
         self.url = f"{self.url}id>={id}+"
         return self
 
+    def format(self, format):
+        self.url = f"{self.url}f:{format}+"
+        return self
+
     def execute(self):
         time.sleep(0.1)
         r = requests.get(self.url)
@@ -47,7 +51,9 @@ class Jace:
 
 
 def main():
-    r = Jace().card().type("legendary").id_atleast("5").execute()
+    jace = Jace()
+    r = jace.card().type("legendary").id_atleast("5").format("commander").execute()
+    print(requests. jace)
     card = random.choice(r)
     if card["layout"] != 'normal':
         print(card["name"], card["scryfall_uri"])
